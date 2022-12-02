@@ -1,9 +1,6 @@
-Snort was chosen for testing because it is a very
-used. In order not to have to create all the rules manually in the NFV-IDS, we used the
-freely available, community option, with a generic rule to enable testing.
-The rule used in experiment was: alert icmp any any -> any any (msg>“Ping test...”; sid:1000004;). It is
-This rule allowed monitoring the ICMP protocol, used for communication tests, either for
-input or output of information.
+Snort was chosen for testing because it is a very common system. To avoid having to create all the rules manually in the NFV-IDS, we used the freely available community option with a generic rule to allow testing.
+The rule used in the experiment was: alert icmp any any - > any any (msg >"Ping test..."; sid:1000004;). It reads
+This rule allowed monitoring of the ICMP protocol used for communication testing, either for input or output of information.
 
 https://www.imperva.com/learn/ddos/low-orbit-ion-cannon/
 
