@@ -3,37 +3,46 @@ Você pode criar uma imagem personalizada do Nginx usando um arquivo de configur
 
 Esse arquivo especificará as dependências, configurações e comandos necessários para construir a imagem. Por exemplo:
 
-bq. bq. FROM nginx:latest 
-bq. bq. COPY nginx.conf /etc/nginx/nginx.conf 
-bq. bq. Configure o arquivo nginx.conf: 
+ FROM nginx:latest 
+ COPY nginx.conf /etc/nginx/nginx.conf 
+ Configure o arquivo nginx.conf: 
 
-bq. bq. No diretório onde você está criando o arquivo Dockerfile, é necessário criar o arquivo nginx.conf e configurá-lo para funcionar corretamente com sua aplicação.
+ No diretório onde você está criando o arquivo Dockerfile, é necessário criar o arquivo nginx.conf e configurá-lo para funcionar corretamente com sua aplicação.
 
-bq. bq. events { 
-bq. bq.     web 1024;
-bq. bq. } 
-bq. bq. http { 
+ events { 
+     web 1024;
+ FROM nginx:latest 
+ COPY nginx.conf /etc/nginx/nginx.conf 
+ Configure o arquivo nginx.conf: 
 
-bq. bq.    upstream site {
-bq. bq.      server http://127.0.0.1:4200 weigth=3;
-bq. bq.      server http://127.0.0.1:4201 weigth=3;
-bq. bq.    }
+ No diretório onde você está criando o arquivo Dockerfile, é necessário criar o arquivo nginx.conf e configurá-lo para funcionar corretamente com sua aplicação.
 
-bq. bq.    server {  
-bq. bq.       listen 80; 
-bq. bq.       server_name meusite.com;
-bq. bq.       location / { 
-bq. bq.            proxy_pass site; 
-bq. bq.            proxy_http_version 1.1;  
-bq. bq.       } 
-bq. bq.    }
-bq. bq.   } 
+ events { 
+     web 1024;
+ } 
+ http { 
+
+    upstream site {
+      server http://127.0.0.1:4200 weigth=3;
+      server http://127.0.0.1:4201 weigth=3;
+    }
+
+    server {  
+       listen 80; 
+      server_name meusite.com;
+       location / { 
+            proxy_pass site; 
+            proxy_http_version 1.1;  
+     } 
+    }
+   } 
 
 
 No exemplo acima, estamos configurando o servidor Nginx para ouvir na porta 80 e encaminhar todas as solicitações para a aplicação hospedada em [http://127.0.0.1:4200](http://127.0.0.1:4200./)[.](http://127.0.0.1:4200./)
 
 
 O web  1024 significa que cada worker vai poder ter 1024 conexões simultâneas
+
 
 Construa a imagem: 
 
