@@ -1,0 +1,105 @@
+Como instalar o SNORT usando Docker de forma simples.  
+
+Opção Snort3
+
+Este é um contêiner versão do Snort3, exemplo usando exemplo da cisco 
+
+Baixe o contêiner
+$ docker pull ciscotalos/snort3
+
+Iniciar o contêiner
+$ docker run --name snort3 -h snort3 -u snorty -w /home/snorty -d -it ciscotalos/snort3 bash
+
+Aqui voce pode escolher iniciar com formatos 
+
+Entrar no contêiner Snort
+$ docker exec -it snort3 bash
+
+Parar o contêiner Snort
+$ docker kill snort3
+
+Lembrando aqui é apenas exemplo para instalação. 
+
+
+*Configuração Snort*
+
+Configurando o Snort
+Esta seção inclui instruções para a configuração inicial do Snort.
+
+Para configurar o Snort, abra o /etc/snort/snort.conf usando nano, vi ou qualquer editor de texto.
+
+Dentro do arquivo de configuração, encontre a seguinte linha:
+
+* ipvar HOME_NET any*
+
+Você pode adicionar sua rede ou endereços IP específicos. Para adicionar à sua rede, substitua a linha pelo seguinte, onde x.x.x.x/x deve ser substituído por um endereço CIDR:
+*ipvar HOME_NET x.x.x.x/x*
+
+No meu caso, substituo essa linha pelo seguinte:
+
+*ipvar HOME_NET 172.16.0.0/16* 
+
+Mas, se você quiser adicionar endereços IP específicos, a sintaxe é mostrada abaixo, onde 192.168.0.3, 10.0.0.4 e 192.168.1.3 devem ser substituídos pelos endereços IP a serem monitorados pelo Snort. Digite todos os endereços IP separados por uma vírgula entre colchetes.
+
+*ipvar HOME_NET [122.16.0.10, 10.0.0.4, 172.16.0.4]*
+
+Deixe a linha ipvar EXTERNAL_NET any como padrão; abaixo, você pode ver minha configuração:
+
+![word-image-23560-9](https://github.com/lucasvda123/Article/assets/89145934/5499d953-0cfa-4695-8bea-5c8e2000a6e4)
+![word-image-23560-8](https://github.com/lucasvda123/Article/assets/89145934/eda9c2db-0994-410c-9abb-31f3f8434ce7)
+
+
+
+
+
+*
+*Testar a configuração do Snort com ataques real
+
+Agora, vamos testar o Snort executando o comando mostrado abaixo. Substitua o endereço IP ou rede pelo seu.
+
+sudo snort -d -l /var/log/snort/ -h 172.16.0.0/16 -A console -c /etc/snort/snort.conf
+
+![word-image-23560-10](https://github.com/lucasvda123/Article/assets/89145934/ea43ee04-d33f-4bf1-be06-438a52601ed3)
+
+
+
+Cada comando executado significa:
+
+-d= diz ao Snort para mostrar os dados
+
+-l= determina o diretório de logs
+
+-h= especifica a rede a ser monitorada
+
+-A= instrui o Snort a imprimir alertas no console
+
+-c= especifica Snort o arquivo de configuração
+
+Para testar o Snort, enquanto ele está em execução, inicie uma varredura de impressão digital agressiva (Xmas) de outro computador usando o Nmap, conforme mostrado abaixo:
+
+![word-image-23560-12](https://github.com/lucasvda123/Article/assets/89145934/6f51867a-fc0f-45c2-bd2c-9d3cc4587a90)
+
+
+*sudo nmap -v -sT -O 172.16.0.103*
+
+![word-image-23560-11](https://github.com/lucasvda123/Article/assets/89145934/45f7c068-8403-4b2e-b28b-0a8d1ad8416a)
+
+
+Para os testes iniciais e preliminares foi usado o HPING3  de outros computadores no total 3 desktops iguais, portas de rede gitabitm core i5 7500, 8gb de ram e ssd 120 gb.
+
+aqui segue comando de exemplo, porém varios comandos foram executados. 
+
+ *hping3 -c 10000 -d 120 -S -w 64 -p 21 --flood --rand-source 10.0.0.3*
+![word-image-23560-13](https://github.com/lucasvda123/Article/assets/89145934/bcbf9440-6060-4f78-bc75-d255076a0d10)
+
+
+Snort monitorando a rede
+
+![word-image-23560-14](https://github.com/lucasvda123/Article/assets/89145934/69f95849-7b4a-4ce7-8e40-c99b78916908)
+
+
+Para os nossos testes foram criados algumas regras de forma manual, entretando para isso necessário consultar documentação do snort. 
+
+
+
+
