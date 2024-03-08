@@ -6,3 +6,9 @@ https://www.imperva.com/learn/ddos/low-orbit-ion-cannon/
 
 
 ![image](https://user-images.githubusercontent.com/89145934/198643772-a61bf766-5f9f-4dae-b801-1f88a5a84f47.png)
+
+
+
+Diversos experiments foram necessários, no link abaixo tem prints e regras durante a execução dos experimento.
+
+https://drive.google.com/drive/folders/1kRms-cvVv8vxjDL3ZAtFiIVwWwoEcq1l?usp=sharing
